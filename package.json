@@ -1,0 +1,31 @@
+{
+  "name": "the-brotherhood",
+  "private": "true",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito-sans": "^5.3.1",
+    "@fontsource/domine": "^5.3.1",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4",
+    "typescript": "~5.9",
+    "vite": "^8.4.5"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

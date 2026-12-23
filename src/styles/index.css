@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+/* Design tokens, taken from the pitch deck */
+@theme {
+  --color-navy: #1b2236;
+  --color-navy-soft: #2a3350;
+  --color-slate: #4a5164;
+  --color-gold: #d9ae4f;
+  /* darker gold for small text on light backgrounds (contrast) */
+  --color-gold-ink: #7d5f18;
+  --color-ivory: #f6f4ee;
+  --color-paper: #fdfcf9;
+  --font-display: 'Domine', Georgia, serif;
+  --font-sans: 'Nunito Sans Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ivory font-sans text-navy antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  section[id] { scroll-margin-top: 4.5rem; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 px-6 py-3 text-base font-bold transition-colors duration-200;
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+  .section { @apply py-20 sm:py-28 lg:py-36; }
+  .title { @apply text-4xl leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl; }
+  .btn-gold { @apply btn bg-gold text-navy hover:bg-ivory; }
+  .btn-ghost { @apply btn border border-ivory/35 text-ivory hover:border-gold hover:text-gold; }
+  .btn-navy { @apply btn bg-navy text-ivory hover:bg-navy-soft; }
+  .btn-line { @apply btn border border-navy/30 text-navy hover:border-navy hover:bg-paper; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
